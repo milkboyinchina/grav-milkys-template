@@ -1,0 +1,41 @@
+{% if page.header.hide_from_post_list != true %}
+  <div class="card">
+      {# show header image if set in frontmatter #}
+      {% if page.header.header_image_file %}
+        {% set image = page.media[page.header.header_image_file] %}
+      {% else %}
+        {% set image = page.media.images|first %}
+      {% endif %}
+      
+      {% if image and ((page.header.header_image is not defined) or (page.header.header_image))  %}
+      <div class="card-image">
+          {% set image_alt_text = page.header.header_image_alt_text ?? page.title %}
+          <a href="{{ page.url }}"><img src="{{ image.url }}" alt="{{ image_alt_text }}"></a>
+      </div>
+      {% endif %}
+
+      <div class="card-header">
+          <div class="card-subtitle text-gray">
+              {% include 'partials/blog/date.html.twig' %}
+              {% if config.plugins.readingtime.enabled %}
+                <span class="blogitem__readingtime">{% include 'partials/blog/readingtime.html.twig' %}</span>
+              {% endif %}
+          </div>
+          <div class="card-title">
+          {% include 'partials/blog/title.html.twig' with {title_level: 'h5'} %}
+          </div>
+      </div>
+
+      <div class="card-body">
+          {% set summary_text = page.summary ? page.summary|striptags : page.content|striptags|truncate(220) %}
+          <p>{{ summary_text|raw }}</p>
+          <div class="mt-2">
+              <a href="{{ page.url }}" title="{{ page.title }}" class="btn btn-primary">Read More &rarr;</a>
+          </div>
+      </div>
+
+      <div class="card-footer">
+          {% include 'partials/blog/taxonomy.html.twig' %}
+      </div>
+  </div>
+{% endif %}

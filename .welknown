@@ -1,0 +1,11 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.milkys.soundbooster",
+      "sha256_cert_fingerprints":
+        ["79:C6:D4:77:BE:15:69:E9:B0:F6:75:6C:81:A3:CA:88:DB:57:5A:0E:0E:0F:D8:8F:17:6C:CB:58:7C:B2:EB:01"]
+    }
+  }
+]

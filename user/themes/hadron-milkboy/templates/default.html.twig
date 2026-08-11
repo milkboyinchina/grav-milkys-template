@@ -1,0 +1,50 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    {% set adsense_id = getenv('GOOGLE_ADSENSE_ID') ?: 'ca-pub-6770897791730584' %}
+    {% set slot_in_article = getenv('GOOGLE_ADSENSE_SLOT_IN_ARTICLE') ?: '2602758410' %}
+
+    <div class="default-page-template">
+        <!-- Page Hero Banner -->
+        <section class="page-hero-banner">
+            <div class="container grid-lg">
+                <nav class="page-breadcrumbs" aria-label="breadcrumb">
+                    <a href="/" class="breadcrumb-item external"><i class="fa fa-home"></i> Home</a>
+                    {% if page.parent and page.parent.title and page.parent.slug != 'pages' and page.parent.slug != '01.home' %}
+                        <span class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></span>
+                        <a href="{{ page.parent.url }}" class="breadcrumb-item external">{{ page.parent.title }}</a>
+                    {% endif %}
+                    <span class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></span>
+                    <span class="breadcrumb-item active">{{ page.title }}</span>
+                </nav>
+
+                <h1 class="page-hero-title">{{ page.title }}</h1>
+                <div class="page-hero-divider"></div>
+            </div>
+        </section>
+
+        <!-- Main Body Wrapper -->
+        <section id="body-wrapper" class="section default-body-section">
+            <section class="container grid-lg">
+                <div class="default-content-card">
+                    {{ page.content|raw }}
+
+                    {# Google AdSense In-Article Ad Unit #}
+                    {% if adsense_id %}
+                    <div class="adsense-in-article-wrapper my-4" style="min-height: 250px; text-align: center;">
+                        <ins class="adsbygoogle"
+                             style="display:block; text-align:center;"
+                             data-ad-layout="in-article"
+                             data-ad-format="fluid"
+                             data-ad-client="{{ adsense_id }}"
+                             data-ad-slot="{{ slot_in_article }}"></ins>
+                        <script>
+                             (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                    </div>
+                    {% endif %}
+                </div>
+            </section>
+        </section>
+    </div>
+{% endblock %}

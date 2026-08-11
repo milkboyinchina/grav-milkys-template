@@ -1,0 +1,14 @@
+plugins:
+  ai-chatbot: true
+  admin2: true
+  api: true
+  bootstrapper: true
+  email: true
+  error: true
+  flex-objects: true
+  form: true
+  github-markdown-alerts: true
+  login: true
+  optimus: true
+  problems: true
+  shortcode-core: true

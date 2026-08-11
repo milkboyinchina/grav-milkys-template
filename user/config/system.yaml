@@ -1,0 +1,33 @@
+timezone: null
+custom_base_url: 
+languages:
+  supported:
+    - en
+    - id
+  default_lang: en
+  include_default_lang: false
+pages:
+  theme: hadron-starter
+  append_url_extension: null
+  redirect_default_code: '302'
+
+cache:
+  check:
+    interval: 0
+  redis:
+    socket: null
+twig:
+  debug: false
+assets:
+  css_pipeline: true
+  js_pipeline: true
+errors:
+  display: 1
+images:
+  cls:
+    retina_scale: '1'
+gpm:
+  verify_peer: true
+updates:
+  safe_upgrade: true
+  safe_upgrade_snapshot_limit: 5

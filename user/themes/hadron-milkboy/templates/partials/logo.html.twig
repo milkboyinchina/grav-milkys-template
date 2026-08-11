@@ -1,0 +1,14 @@
+{% set logo = theme_var(mobile ? 'custom_logo_mobile' : 'custom_logo') %}
+{% set invert = config.theme.invert_logo ? 'inverted' : '' %}
+
+<a href="{{ home_url }}" class="navbar-brand {{ invert }}">
+	{% if logo %}
+		{% set logo_file = (logo|first).name %}
+		<img src="{{ url('theme://images/logo/' ~ logo_file) }}" alt="Milkboy Logo" width="32" height="32" decoding="async" fetchpriority="high" />
+		{% if not config.theme.hide_title %}
+			<span class="brand-title">Milkboy</span>
+		{% endif %}
+	{% else %}
+		{% include('@images/grav-logo.svg') %}
+	{% endif %}
+</a>

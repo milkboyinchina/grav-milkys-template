@@ -1,0 +1,13 @@
+# Ignore build artifacts and dependencies
+node_modules/
+dist/
+build/
+.next/
+vendor/
+*.log
+
+# Ignore lock files (huge token drains)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+Cargo.lock

@@ -1,0 +1,65 @@
+{% macro pageLinkName(text) %}{{ text|lower|replace({' ':'_'}) }}{% endmacro %}
+{% import _self as macro %}
+
+{% macro nav_dropdown_loop(page_collection) %}
+	{% import _self as self_macro %}
+	{% for p in page_collection %}
+		{% set p_active = (p.active or p.activeChild) ? 'active' : '' %}
+		{% if p.children.visible.count > 0 %}
+			<li class="dropdown-submenu">
+				<a href="{{ p.url }}" class="{{ p_active }} external">
+					<span>
+						{% if p.header.icon %}<i class="fa fa-{{ p.header.icon }}"></i>{% endif %}
+						{{ p.menu }}
+					</span>
+					<i class="fa fa-chevron-right submenu-icon"></i>
+				</a>
+				<ul class="dropdown-menu">
+					{{ self_macro.nav_dropdown_loop(p.children.visible) }}
+				</ul>
+			</li>
+		{% else %}
+			<li>
+				<a href="{{ p.url }}" class="{{ p_active }} external">
+					{% if p.header.icon %}<i class="fa fa-{{ p.header.icon }}"></i>{% endif %}
+					{{ p.menu }}
+				</a>
+			</li>
+		{% endif %}
+	{% endfor %}
+{% endmacro %}
+
+{% import _self as nav_helpers %}
+
+<ul class="navigation">
+	{% for p in pages.children.visible %}
+		{% set p_active = (p.active or p.activeChild) ? 'active' : '' %}
+		{% if p.template == 'modular' and (p.active or p.activeChild) %}
+			{% for module in p.collection() %}
+				{% set target_url = '#' ~ macro.pageLinkName(module.menu) %}
+				<li>
+					<a class="module-anchor-link" href="{{ target_url }}">{{ module.menu }}</a>
+				</li>
+			{% endfor %}
+		{% else %}
+			<li>
+				<a class="{{ p_active }} external" href="{{ p.url }}">
+					{% if p.header.icon %}<i class="fa fa-{{ p.header.icon }}"></i>{% endif %}
+					{{ p.menu }}
+				</a>
+			</li>
+		{% endif %}
+	{% endfor %}
+
+	{% set custom_menu_items = theme_var('menu') ?? site.menu %}
+	{% for mitem in custom_menu_items %}
+		<li>
+			<a class="external {% if mitem.class %}{{ mitem.class }}{% endif %}" href="{{ mitem.url }}" {% if mitem.target %}target="{{ mitem.target }}" {% if mitem.target == '_blank' %}rel="noopener noreferrer"{% endif %}{% endif %}>
+				{% if mitem.icon %}
+					<i class="fa fa-{{ mitem.icon }}"></i>
+				{% endif %}
+				{{ mitem.text }}
+			</a>
+		</li>
+	{% endfor %}
+</ul>

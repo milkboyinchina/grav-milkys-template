@@ -1,0 +1,30 @@
+# Milkboy — Full-Stack Developer & AI Systems Engineer
+
+> Personal CV, Developer Portfolio, Open-Source Repositories, and Technology Stack.
+
+## About
+Milkboy is a Senior Full-Stack Software Engineer specializing in building modern web applications, high-performance content management systems (Grav CMS), containerized Linux environments (Docker, LAMP/LEMP), and autonomous agentic AI workflows.
+
+- **Website**: https://www.milkboy.my.id
+- **GitHub**: https://github.com/milkboyinchina
+- **Email**: mailto:webmaster@milkboy.my.id
+
+## Core Technical Skills
+- **Languages**: PHP 8.x, Python, JavaScript (ES6+), TypeScript, HTML5, CSS3/SCSS, SQL.
+- **Frameworks & CMS**: Grav CMS, Node.js, Express, React, Spectre.css, Bootstrap.
+- **DevOps & Cloud**: Docker, Docker Compose, Apache 2.4, Nginx, Traefik, Linux Administration (Debian/Ubuntu).
+- **Database & Cache**: MariaDB, MySQL, Redis, OPcache, APCu.
+- **AI & Automation**: LLM Integrations, Agentic AI Systems, RAG Pipelines, Prompt Engineering.
+
+## Featured Repositories & Work
+- **Dockerized LAMP Stack for Grav CMS**: https://github.com/milkboyinchina/docker-lamp-grav
+  - Pre-configured PHP 8.3 + Apache + MariaDB + Adminer environment with automated permission handling and cross-platform backup scripts.
+- **Custom Hadron Grav CMS Theme**: https://github.com/Crabston/grav-theme-hadron
+  - Modern, responsive portfolio and CV theme with custom design system tokens and mobile menu navigation.
+- **PHP Diagnostics Suite**: http://www.milkboy.my.id/test.php
+  - Real-time environment compatibility testing tool for Grav, WordPress, Laravel, Symfony, and WooCommerce.
+
+## Documentation & Pages
+- **Website Privacy Policy**: https://www.milkboy.my.id/term/website-privacy
+- **General Terms**: https://www.milkboy.my.id/term/general-terms
+- **XML Sitemap**: https://www.milkboy.my.id/sitemap.xml

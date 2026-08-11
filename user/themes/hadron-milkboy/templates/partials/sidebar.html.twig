@@ -1,0 +1,25 @@
+{% extends '@hadron/partials/sidebar.html.twig' %}
+
+{% block sidebar_md_bottom %}
+	{{ parent() }}
+
+	{% set adsense_id = getenv('GOOGLE_ADSENSE_ID') ?: 'ca-pub-6770897791730584' %}
+	{% set slot_sidebar = getenv('GOOGLE_ADSENSE_SLOT_SIDEBAR') ?: '2602758410' %}
+
+	{% if adsense_id %}
+		<div class="sidebar-content adsense-sidebar-widget my-3">
+			<h4 class="text-gray"><i class="fa fa-ad"></i> Sponsored</h4>
+			<div class="adsense-sidebar-card" style="min-height: 250px; text-align: center;">
+				<ins class="adsbygoogle"
+				     style="display:block"
+				     data-ad-client="{{ adsense_id }}"
+				     data-ad-slot="{{ slot_sidebar }}"
+				     data-ad-format="auto"
+				     data-full-width-responsive="true"></ins>
+				<script>
+				     (adsbygoogle = window.adsbygoogle || []).push({});
+				</script>
+			</div>
+		</div>
+	{% endif %}
+{% endblock sidebar_md_bottom %}

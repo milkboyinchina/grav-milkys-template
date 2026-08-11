@@ -1,0 +1,182 @@
+{% extends '@hadron/partials/base.html.twig' %}
+
+{% block head %}
+	<link rel="preload" as="image" href="{{ url('theme://images/logo/milkboy-logo.png') }}" fetchpriority="high" type="image/png">
+	{{ parent() }}
+	{% include 'partials/seo-meta.html.twig' %}
+	{% include 'partials/analytics-adsense-cmp.html.twig' %}
+{% endblock head %}
+
+{% set scheme_class = 'scheme-' ~ (theme_var('color_scheme') ?: 'default_navy') %}
+{% block body_classes %}{{ parent() }} {{ scheme_class }}{% endblock body_classes %}
+
+{% block header %}
+	{{ parent() }}
+{% endblock header %}
+
+
+{% block stylesheets %}
+	{% do assets.addCss('theme://css-compiled/spectre'~compress, 100) %}
+	{% if theme_var('spectre.exp') %}{% do assets.addCss('theme://css-compiled/spectre-exp'~compress, 100) %}{% endif %}
+	{% if theme_var('spectre.icons') %}{% do assets.addCss('theme://css-compiled/spectre-icons'~compress, 100) %}{% endif %}
+
+	{% do assets.addCss('theme://css/quark.css', 100) %}
+	{% do assets.addCss('theme://css/hadron.css', 10) %}
+	{% do assets.addCss('theme://css/custom.css', 0) %}
+
+	{# Always load full FontAwesome 5 CSS (Base, Solid, Brands) #}
+	{% do assets.addCss('theme://css/fontawesome.min.css') %}
+	{% do assets.addCss('theme://css/fontawesome-solid.min.css') %}
+	{% do assets.addCss('theme://css/fontawesome-brands.min.css') %}
+{% endblock stylesheets %}
+
+{% block javascripts %}
+	{{ parent() }}
+	{% do assets.addJs('theme://js/email-protection.min.js', {group:'bottom'}) %}
+	{% do assets.addJs('theme://js/code-copy.js', {group:'bottom'}) %}
+{% endblock javascripts %}
+
+{% block footer %}
+	<section id="footer" class="section">
+		<div class="container grid-lg">
+			<div class="footer-content">
+				<div class="footer-brand">
+					<img src="{{ url('theme://images/logo/milkboy-favicon.png') }}" alt="Milkboy Logo" class="footer-logo">
+					<span class="footer-title">Milkboy</span>
+				</div>
+				<p class="copyright-text">
+					&copy; {{ 'now'|date('Y') }} <strong>Milkboy</strong>. All rights reserved.
+				</p>
+				<p class="credits-text">
+					Powered by <a href="https://getgrav.org" target="_blank" rel="noopener noreferrer">Grav CMS</a> &amp; <a href="https://github.com/Crabston/grav-theme-hadron" target="_blank" rel="noopener noreferrer">Custom Hadron Theme</a>.
+				</p>
+				<div class="footer-links">
+					<a href="/term/website-privacy" class="footer-link"><i class="fa fa-shield-alt"></i> Website Privacy Policy</a>
+					<a href="/term/general-terms" class="footer-link"><i class="fa fa-file-contract"></i> Terms of Service</a>
+					<a href="/contact" class="footer-link"><i class="fa fa-envelope"></i> Contact Us</a>
+				</div>
+			</div>
+		</div>
+	</section>
+{% endblock footer %}
+
+{% block bottom %}
+	{{ parent() }}
+	<script>
+	document.addEventListener('DOMContentLoaded', function () {
+	    /* ── Copy Code Button ── */
+	    var codeBlocks = document.querySelectorAll('pre');
+	    codeBlocks.forEach(function (pre) {
+	        if (pre.querySelector('.copy-code-btn')) return;
+
+	        var button = document.createElement('button');
+	        button.type = 'button';
+	        button.className = 'copy-code-btn';
+	        button.setAttribute('aria-label', 'Copy code snippet to clipboard');
+	        button.innerHTML = '<i class="fa fa-copy"></i> Copy';
+
+	        button.addEventListener('click', function () {
+	            var code = pre.querySelector('code');
+	            var textToCopy = code ? code.innerText : pre.innerText;
+
+	            if (navigator.clipboard && window.isSecureContext) {
+	                navigator.clipboard.writeText(textToCopy).then(showSuccess).catch(fallbackCopy);
+	            } else {
+	                fallbackCopy();
+	            }
+
+	            function fallbackCopy() {
+	                var textArea = document.createElement('textarea');
+	                textArea.value = textToCopy;
+	                textArea.style.position = 'fixed';
+	                textArea.style.left = '-9999px';
+	                document.body.appendChild(textArea);
+	                textArea.select();
+	                try {
+	                    document.execCommand('copy');
+	                    showSuccess();
+	                } catch (err) {
+	                    console.error('Copy failed:', err);
+	                }
+	                document.body.removeChild(textArea);
+	            }
+
+	            function showSuccess() {
+	                button.innerHTML = '<i class="fa fa-check"></i> Copied!';
+	                button.classList.add('copied');
+	                setTimeout(function () {
+	                    button.innerHTML = '<i class="fa fa-copy"></i> Copy';
+	                    button.classList.remove('copied');
+	                }, 2000);
+	            }
+	        });
+
+	        if (getComputedStyle(pre).position === 'static') {
+	            pre.style.position = 'relative';
+	        }
+
+	        pre.appendChild(button);
+	    });
+
+	    /* ── Font Size Controls ── */
+	    var STEP   = 0.1;
+	    var MIN    = 0.8;
+	    var MAX    = 1.6;
+	    var BASE   = 1.0;
+	    var LS_KEY = 'mb_article_font_size';
+
+	    var decreaseBtn = document.getElementById('fs-decrease');
+	    var resetBtn    = document.getElementById('fs-reset');
+	    var increaseBtn = document.getElementById('fs-increase');
+
+	    if (!decreaseBtn || !resetBtn || !increaseBtn) return;
+
+	    /* Restore saved size or default */
+	    var current = parseFloat(localStorage.getItem(LS_KEY)) || BASE;
+	    applySize(current, false);
+
+	    decreaseBtn.addEventListener('click', function () {
+	        current = Math.max(MIN, parseFloat((current - STEP).toFixed(1)));
+	        applySize(current, true);
+	    });
+	    resetBtn.addEventListener('click', function () {
+	        current = BASE;
+	        applySize(current, true);
+	    });
+	    increaseBtn.addEventListener('click', function () {
+	        current = Math.min(MAX, parseFloat((current + STEP).toFixed(1)));
+	        applySize(current, true);
+	    });
+
+	    function applySize(size, save) {
+	        /* Inject a dynamic <style> tag so we beat !important rules in CSS */
+	        var styleId = 'mb-fs-override';
+	        var el = document.getElementById(styleId);
+	        if (!el) {
+	            el = document.createElement('style');
+	            el.id = styleId;
+	            document.head.appendChild(el);
+	        }
+	        var pct = (size * 100).toFixed(0);
+	        el.textContent = [
+	            '.e-content, .blog-item-wrapper .e-content p, .blog-item-wrapper .e-content li,',
+	            '.e-content p, .e-content li, .e-content td, .e-content blockquote {',
+	            '    font-size: ' + size + 'rem !important;',
+	            '}',
+	            '.blog-item-wrapper .e-content h2, .blog-item-wrapper .e-content h3,',
+	            '.e-content h2, .e-content h3 {',
+	            '    font-size: calc(' + size + 'rem * 1.4) !important;',
+	            '}'
+	        ].join('\n');
+
+	        if (save) { localStorage.setItem(LS_KEY, size); }
+
+	        /* Active-state highlight on buttons */
+	        [decreaseBtn, resetBtn, increaseBtn].forEach(function (b) { b.classList.remove('fs-active'); });
+	        if (Math.abs(size - BASE) < 0.01) { resetBtn.classList.add('fs-active'); }
+	        else if (size < BASE)             { decreaseBtn.classList.add('fs-active'); }
+	        else                              { increaseBtn.classList.add('fs-active'); }
+	    }
+	});
+	</script>
+{% endblock bottom %}

@@ -1,0 +1,58 @@
+enabled: true
+production-mode: true
+color_scheme: default_navy
+streams:
+  schemes:
+    theme:
+      type: ReadOnlyStream
+      prefixes:
+        '':
+          - user/themes/hadron-starter
+          - user/themes/hadron
+          - user/themes/quark
+
+grid-size: grid-lg
+blog-page: /blog
+hide_title: false
+dropdown:
+  enabled: true
+custommenus:
+  enabled: false
+menu:
+  - text: GitHub
+    icon: github
+    url: 'https://github.com'
+    target: _blank
+langswitcher:
+  enable: true
+  display: inline
+  format: icon
+fontawesome:
+  solid: true
+  regular: true
+  brands: true
+  brand: true
+blog_page_hero_classes: 'text-light title-h1h2 overlay-dark-gradient hero-large parallax'
+invert_logo: false
+favicon:
+  user/themes/hadron-starter/images/milkboy-favicon.png:
+    name: milkboy-favicon.png
+    full_path: milkboy-favicon.png
+    type: image/png
+    size: 8745
+    path: user/themes/hadron-starter/images/milkboy-favicon.png
+custom_logo:
+  user/themes/hadron-starter/images/logo/milkboy-logo.png:
+    name: milkboy-logo.png
+    full_path: milkboy-logo.png
+    type: image/png
+    size: 95284
+    path: user/themes/hadron-starter/images/logo/milkboy-logo.png
+custom_logo_mobile:
+  user/themes/hadron-starter/images/logo/milkboy-logo-mobile.png:
+    name: milkboy-logo-mobile.png
+    full_path: milkboy-logo-mobile.png
+    type: image/png
+    size: 27798
+    path: user/themes/hadron-starter/images/logo/milkboy-logo-mobile.png
+

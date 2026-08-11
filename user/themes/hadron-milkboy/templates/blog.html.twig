@@ -1,0 +1,129 @@
+{% extends 'partials/base.html.twig' %}
+{% set blog_image = page.media.images[page.header.hero_image] ?: page.media.images|first %}
+{% set collection = page.collection() %}
+
+{% if page.header.show_breadcrumbs is defined %}
+	{% set show_breadcrumbs = page.header.show_breadcrumbs %}
+{% else %}
+	{% set show_breadcrumbs = true %}
+{% endif %}
+{% if page.header.show_sidebar is defined %}
+	{% set show_sidebar = page.header.show_sidebar %}
+{% else %}
+	{% set show_sidebar = true %}
+{% endif %}
+{% if page.header.show_pagination is defined %}
+	{% set show_pagination = page.header.show_pagination %}
+{% else %}
+	{% set show_pagination = true %}
+{% endif %}
+
+{% block stylesheets %}
+	{% do assets.addCss('theme://css/bricklayer.css') %}
+	{{ parent() }}
+{% endblock %}
+
+{% block javascripts %}
+	{{ parent() }}
+	{% do assets.add('theme://js/bricklayer.min.js') %}
+	{% do assets.add('theme://js/scopedQuerySelectorShim.min.js') %}
+{% endblock %}
+
+{% block hero %}
+	{% set hero_content %}
+		{{ page.content|raw }}
+		<div class="font-size-controls" aria-label="Adjust article font size">
+			<button class="fs-btn" id="fs-decrease" aria-label="Decrease font size"><i class="fa fa-font"></i><span>A-</span></button>
+			<button class="fs-btn fs-active" id="fs-reset" aria-label="Reset font size"><i class="fa fa-font"></i><span>A</span></button>
+			<button class="fs-btn" id="fs-increase" aria-label="Increase font size"><i class="fa fa-font"></i><span>A+</span></button>
+		</div>
+	{% endset %}
+	{% include 'partials/hero.html.twig' with {id: 'blog-hero', content: hero_content, hero_image: blog_image} %}
+{% endblock %}
+
+{% block body %}
+	{% set adsense_id = getenv('GOOGLE_ADSENSE_ID') ?: 'ca-pub-6770897791730584' %}
+	{% set slot_blog_feed = getenv('GOOGLE_ADSENSE_SLOT_FEED') ?: '2602758410' %}
+
+	<section id="body-wrapper" class="section blog-listing">
+		<section class="container {{ grid_size }}">
+
+			{% if show_breadcrumbs and config.plugins.breadcrumbs.enabled %}
+				{% include 'partials/breadcrumbs.html.twig' %}
+			{% endif %}
+
+			{% embed 'partials/layout.html.twig' with {blog: page} %}
+			{% block item %}
+
+			{% if ((page.header.bricklayer_layout is not defined) or (page.header.bricklayer_layout)) %}
+			<div class="bricklayermodulars">
+			{% else %}
+			<div>
+			{% endif %}
+				{% if page.collection('modular_content') is not empty %}
+					{% for module in page.collection('modular_content') %}
+						{% if (module.content|striptags)|trim %}
+							<p>{{ module.content|raw }}</p>
+						{% endif %}
+					{% endfor %}
+				{% endif %}
+			</div>
+
+			{% if ((page.header.bricklayer_layout is not defined) or (page.header.bricklayer_layout)) %}
+			<div class="bricklayer">
+			{% else %}
+			<div>
+			{% endif %}
+
+				{# display posts with 'featured' tag on current blog page #}
+				{% set featured_posts = taxonomy.findTaxonomy({'tag': 'featured'}) %}
+				{% for child in featured_posts %}
+					{% include 'partials/blog-list-item.html.twig' with {blog: page, page: child} %}
+				{% endfor %}
+
+				{# display posts without 'featured' tag safely checking tag array #}
+				{% for child in collection %}
+					{% set child_tags = child.taxonomy.tag ?? [] %}
+					{% set child_tags_array = child_tags is iterable ? child_tags : (child_tags ? [child_tags] : []) %}
+					{% if "featured" not in child_tags_array %}
+						{% include 'partials/blog-list-item.html.twig' with {blog: page, page: child} %}
+					{% endif %}
+				{% endfor %}
+
+			</div>
+
+			{# In-feed AdSense Ad Unit below blog grid #}
+			{% if adsense_id %}
+				<div class="adsense-blog-feed-card my-4" style="min-height: 250px; text-align: center;">
+					<ins class="adsbygoogle"
+					     style="display:block"
+					     data-ad-format="autorelaxed"
+					     data-ad-client="{{ adsense_id }}"
+					     data-ad-slot="{{ slot_blog_feed }}"></ins>
+					<script>
+					     (adsbygoogle = window.adsbygoogle || []).push({});
+					</script>
+				</div>
+			{% endif %}
+
+			{% if show_pagination and config.plugins.pagination.enabled and collection.params.pagination %}
+				<div id="listing-footer">
+					{% include 'partials/pagination.html.twig' with {base_url: page.url, pagination: collection.params.pagination} %}
+				</div>
+			{% endif %}
+
+			{% endblock %}
+
+			{% block sidebar %}
+				{% include 'partials/sidebar.html.twig' %}
+			{% endblock %}
+			{% endembed %}
+		</section>
+	</section>
+	<script>
+		//Bricklayer
+		{% if ((page.header.bricklayer_layout is not defined) or (page.header.bricklayer_layout)) %}
+		var bricklayer = new Bricklayer(document.querySelector('.bricklayer'))
+		{% endif %}
+	</script>
+{% endblock %}

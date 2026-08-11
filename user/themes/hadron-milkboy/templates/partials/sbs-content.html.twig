@@ -1,0 +1,14 @@
+{% set img_obj = page.media[sbs.image] ?? page.media.images|first %}
+{% set img_url = img_obj ? img_obj.url(false) : (sbs.image ? url('theme://images/' ~ sbs.image) : '') %}
+
+<div class="sbs layout-{{ sbs.layout ?? 'left' }}">
+	{% if img_url %}
+		<div class="sbs-image">
+			<img src="{{ img_url }}" alt="{{ sbs.image_alt ?? page.title }}" loading="lazy" decoding="async">
+		</div>
+	{% endif %}
+
+	<div class="sbs-content {{ sbs.alignment ?? 'center-left' }}">
+		{{ content | raw }}
+	</div>
+</div>

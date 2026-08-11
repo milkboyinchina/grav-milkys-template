@@ -1,0 +1,27 @@
+provider: omniroute
+api_key: YOUR_AI_CHATBOT_API_KEY_HERE
+model: chatbot
+custom_endpoint: 'https://api.example.com/v1'
+fallback_endpoint: 'https://api.example.com/v1'
+api_timeout: '120'
+max_tokens: '2048'
+max_input_tokens: '512'
+context_window_tokens: '4096'
+theme_preset: sunset_orange
+display_pages: "/\n/home\n/contact\n/faq"
+bot_title: 'AI Assistant'
+welcome_message: "Hello! I am an AI assistant. How can I help you today?"
+quick_replies:
+  -
+    label: '📝 Summarize Page'
+    type: action
+    action_or_prompt: summarize_page
+  -
+    label: '📞 Contact Owner'
+    type: action
+    action_or_prompt: contact
+  -
+    label: '❓ What do you do'
+    type: question
+    action_or_prompt: 'What do you do?'
+

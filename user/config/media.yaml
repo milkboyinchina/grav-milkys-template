@@ -1,0 +1,6 @@
+# Permanent WebP Optimization Rules for Grav CMS Media Pipeline
+auto_webp: true
+quality: 85
+webp:
+  quality: 85
+  enabled: true

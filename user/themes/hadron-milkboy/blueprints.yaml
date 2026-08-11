@@ -1,0 +1,34 @@
+name: Hadron Starter
+slug: hadron-starter
+type: theme
+version: 1.0.0
+description: Custom Grav starter sub-theme inheriting from Hadron with 5 color schemes.
+icon: empire
+author:
+  name: Developer
+  email: dev@example.com
+homepage: https://github.com/example/grav-starter
+keywords: hadron, theme, inheritance, starter, portfolio
+license: MIT
+
+dependencies:
+  - { name: hadron }
+
+form:
+  validation: loose
+  fields:
+    extends:
+      type: include
+      file: 'user/themes/hadron/blueprints.yaml'
+    
+    color_scheme:
+      type: select
+      label: Theme Color Scheme
+      default: default_navy
+      options:
+        default_navy: 'Navy Classic (Default)'
+        emerald_dark: 'Emerald Cyber (Dark Green & Mint)'
+        purple_neon: 'Neon Cyberpunk (Purple & Magenta)'
+        ocean_breeze: 'Ocean Breeze (Deep Teal & Cyan)'
+        sunset_amber: 'Sunset Amber (Warm Dark & Gold/Orange)'
+

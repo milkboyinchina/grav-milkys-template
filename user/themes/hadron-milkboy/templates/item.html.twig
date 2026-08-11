@@ -1,0 +1,128 @@
+{% extends 'partials/base.html.twig' %}
+
+{% set blog = page.find(header_var('blog_url')|defined(theme_var('blog-page'))) %}
+{% set show_breadcrumbs = header_var('show_breadcrumbs', [page, blog])|defined(true) %}
+{% set show_sidebar = header_var('show_sidebar', [page, blog])|defined(true) %}
+{% set show_pagination = header_var('show_pagination', [page, blog])|defined(true) %}
+{% set hero_image_name = page.header.hero_image %}
+{% set hero_image = hero_image_name ? page.media[hero_image_name] : null %}
+{% set adsense_id = getenv('GOOGLE_ADSENSE_ID') ?: 'ca-pub-6770897791730584' %}
+{% set slot_in_article = getenv('GOOGLE_ADSENSE_SLOT_IN_ARTICLE') ?: '2602758410' %}
+
+{% block hero %}
+	{% if hero_image %}
+		{% set content %}
+			<h1>{{ page.title }}</h1>
+			{% if page.header.subtitle %}
+				<h2>{{ page.header.subtitle }}</h2>
+			{% endif %}
+			<p>
+				{% include 'partials/blog/date.html.twig' %}
+				{% if config.plugins.readingtime.enabled %}
+					<span class="blogitem__readingtime">{% include 'partials/blog/readingtime.html.twig' %}</span>
+				{% endif %}
+			</p>
+			{% include 'partials/blog/taxonomy.html.twig' %}
+			<div class="font-size-controls" aria-label="Adjust article font size">
+				<button class="fs-btn" id="fs-decrease" aria-label="Decrease font size"><i class="fa fa-font"></i><span>A-</span></button>
+				<button class="fs-btn fs-active" id="fs-reset" aria-label="Reset font size"><i class="fa fa-font"></i><span>A</span></button>
+				<button class="fs-btn" id="fs-increase" aria-label="Increase font size"><i class="fa fa-font"></i><span>A+</span></button>
+			</div>
+		{% endset %}
+		{% include 'partials/hero.html.twig' with {id: 'blog-hero', hero_image: hero_image} %}
+	{% else %}
+		<!-- Standard Page Hero Header for single posts without custom hero image -->
+		<section class="page-hero-banner blog-item-hero">
+			<div class="container grid-lg text-center">
+				<h1 class="page-hero-title mt-2">{{ page.title }}</h1>
+				{% if page.header.subtitle %}
+					<h3 class="page-hero-subtitle text-gray">{{ page.header.subtitle }}</h3>
+				{% endif %}
+				
+				<div class="blog-item-meta mt-2 mb-2">
+					<span class="blog-date">
+						<time class="dt-published" datetime="{{ page.date|date("c") }}">
+							<i class="fa fa-calendar"></i> {{ page.date|date("M d, Y") }}
+						</time>
+					</span>
+					{% if config.plugins.readingtime.enabled %}
+						<span class="blogitem__readingtime ml-2">{% include 'partials/blog/readingtime.html.twig' %}</span>
+					{% endif %}
+				</div>
+
+				{% if page.taxonomy.tag %}
+				<div class="blog-item-tags mb-2">
+					<span class="tags">
+						{% for tag in page.taxonomy.tag %}
+							<a class="label label-rounded label-secondary p-category" href="{{ (blog.url ?? base_url)|rtrim('/') }}/tag{{ config.system.param_sep }}{{ tag }}">{{ tag }}</a>
+						{% endfor %}
+					</span>
+				</div>
+				{% endif %}
+
+				<div class="font-size-controls" aria-label="Adjust article font size">
+					<button class="fs-btn" id="fs-decrease" aria-label="Decrease font size"><i class="fa fa-font"></i><span>A-</span></button>
+					<button class="fs-btn fs-active" id="fs-reset" aria-label="Reset font size"><i class="fa fa-font"></i><span>A</span></button>
+					<button class="fs-btn" id="fs-increase" aria-label="Increase font size"><i class="fa fa-font"></i><span>A+</span></button>
+				</div>
+
+				<div class="page-hero-divider"></div>
+			</div>
+		</section>
+	{% endif %}
+{% endblock %}
+
+{% block body %}
+	<section id="body-wrapper" class="section blog-listing blog-item-wrapper">
+		<section class="container {{ grid_size }}">
+
+			{% if show_breadcrumbs and config.plugins.breadcrumbs.enabled %}
+				{% include 'partials/breadcrumbs.html.twig' %}
+			{% endif %}
+
+			{% embed 'partials/layout.html.twig' %}
+				{% block item %}
+					<div class="content-item h-entry">
+						<div class="e-content">
+							{{ page.content|raw }}
+						</div>
+
+						{# Google AdSense In-Article / Post Bottom Ad Unit #}
+						{% if adsense_id %}
+						<div class="adsense-article-bottom-card my-4" style="min-height: 250px; text-align: center;">
+							<ins class="adsbygoogle"
+							     style="display:block; text-align:center;"
+							     data-ad-layout="in-article"
+							     data-ad-format="fluid"
+							     data-ad-client="{{ adsense_id }}"
+							     data-ad-slot="{{ slot_in_article }}"></ins>
+							<script>
+							     (adsbygoogle = window.adsbygoogle || []).push({});
+							</script>
+						</div>
+						{% endif %}
+
+						{% if page.header.continue_link is same as(true) and config.plugins.comments.enabled %}
+							{% include 'partials/comments.html.twig' %}
+						{% endif %}
+					</div>
+
+					<p class="prev-next text-center mt-4">
+						{% if not page.isLast %}
+							<a class="btn btn-secondary" href="{{ page.prevSibling.url }}"><i class="fa fa-angle-left"></i> Previous Post</a>
+						{% endif %}
+
+						{% if not page.isFirst %}
+							<a class="btn btn-secondary" href="{{ page.nextSibling.url }}">Next Post <i class="fa fa-angle-right"></i></a>
+						{% endif %}
+					</p>
+				{% endblock %}
+
+				{% block sidebar %}
+					{% include 'partials/sidebar.html.twig' %}
+				{% endblock %}
+			{% endembed %}
+
+		</section>
+	</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+enabled: true
+from: webmaster@example.com
+to: webmaster@example.com
+to_name: 'Admin'
+mailer:
+  engine: smtp
+  smtp:
+    server: smtp.example.com
+    port: 587
+    encryption: tls
+    user: webmaster@example.com
+    password: YOUR_SMTP_PASSWORD_HERE
+  sendmail:
+    bin: '/usr/sbin/sendmail -bs'
+content_type: text/html
+debug: false

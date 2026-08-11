@@ -1,0 +1,46 @@
+# Exclude Grav CMS Cache Directories Only
+/cache/*
+!/cache/.gitkeep
+
+/user/data/cache/*
+!/user/data/cache/.gitkeep
+
+# Exclude environment configuration and backups
+.env
+.env.*
+!.env.example
+!.env.deploy.example
+/backup/*
+!/backup/.gitkeep
+
+# Exclude logs
+/logs/*
+!/logs/.gitkeep
+*.log
+
+# Exclude user accounts & private user data
+/user/accounts/*
+!/user/accounts/.gitkeep
+/user/data/ai-chatbot/*
+!/user/data/ai-chatbot/.gitkeep
+/user/data/flex/indexes/*
+!/user/data/flex/indexes/.gitkeep
+
+# Ignore AI agent & IDE artifacts
+/.plan
+/.plan/*
+/.ai-agent-task
+/.ai-agent-task/*
+/.antigravity
+/.antigravity/*
+/.roo
+/.roo/*
+/.vscode
+/.vscode/*
+
+# Ignore scratch & test files
+test.php
+test_antigravity.py
+benchmark_results.txt
+test-src.png
+test-src.txt

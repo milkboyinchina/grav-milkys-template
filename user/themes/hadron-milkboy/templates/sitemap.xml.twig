@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% for p in pages.routes %}
+    {% set current_page = pages.find(p) %}
+    {% if current_page and current_page.published and current_page.routable %}
+    <url>
+        <loc>{{ current_page.url(true, true) }}</loc>
+        <lastmod>{{ current_page.modified|date('Y-m-d') }}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>{{ current_page.home ? '1.0' : '0.8' }}</priority>
+        {% for lang in grav.config.system.languages.supported ?? ['en', 'id'] %}
+        <xhtml:link rel="alternate" hreflang="{{ lang }}" href="{{ current_page.url(true, true, lang) }}" />
+        {% endfor %}
+    </url>
+    {% endif %}
+{% endfor %}
+</urlset>

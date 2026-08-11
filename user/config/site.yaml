@@ -1,0 +1,11 @@
+title: 'Milkboy | Software Engineer Portfolio & Personal CV | Web Development, PHP & Grav CMS'
+author:
+  name: Milkboy
+  email: webmaster@milkboy.my.id
+  url: 'https://www.milkboy.my.id'
+metadata:
+  description: 'Milkboy - Full-Stack Software Engineer & Web Development Specialist. Explore my personal CV, developer portfolio, Grav CMS themes, PHP diagnostic suite, and GitHub projects.'
+  keywords: 'Milkboy, Software Engineer, Personal CV, Developer Portfolio, Web Development, PHP, Grav CMS, Suite, GitHub, Docker, Python, Node.js'
+  robots: 'index, follow'
+redirects:
+  /vpn: 'https://vpn.milkboy.my.id'

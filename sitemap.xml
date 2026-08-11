@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://www.milkboy.my.id/</loc>
+        <lastmod>2026-07-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.milkboy.my.id/" />
+        <xhtml:link rel="alternate" hreflang="id" href="https://www.milkboy.my.id/id" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.milkboy.my.id/" />
+    </url>
+    <url>
+        <loc>https://www.milkboy.my.id/term/website-privacy</loc>
+        <lastmod>2026-07-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.milkboy.my.id/term/website-privacy" />
+        <xhtml:link rel="alternate" hreflang="id" href="https://www.milkboy.my.id/id/term/website-privacy" />
+    </url>
+    <url>
+        <loc>https://www.milkboy.my.id/term/general-terms</loc>
+        <lastmod>2026-07-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.milkboy.my.id/term/general-terms" />
+        <xhtml:link rel="alternate" hreflang="id" href="https://www.milkboy.my.id/id/term/general-terms" />
+    </url>
+</urlset>

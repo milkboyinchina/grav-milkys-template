@@ -1,0 +1,32 @@
+{# 
+  Direct Analytics, AdSense, & Google Tag Manager Integration Partial
+#}
+{% set gtm_id = getenv('GOOGLE_TAG_MANAGER_ID') ?: 'GTM-WHS7R2P6' %}
+{% set ga_id = getenv('GOOGLE_ANALYTICS_ID') ?: 'G-TEST123456' %}
+{% set adsense_id = getenv('GOOGLE_ADSENSE_ID') ?: 'ca-pub-6770897791730584' %}
+
+{% if gtm_id %}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','{{ gtm_id }}');</script>
+<!-- End Google Tag Manager -->
+{% endif %}
+
+{% if ga_id and ga_id != 'G-XXXXXXXXXX' %}
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ ga_id }}');
+</script>
+{% endif %}
+
+{% if adsense_id %}
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_id }}" crossorigin="anonymous"></script>
+{% endif %}

@@ -1,0 +1,12 @@
+purge:
+  max_backups_count: 6
+  max_backups_space: 2
+profiles:
+  -
+    name: 'Default Site Backup'
+    root: /
+    schedule: false
+    schedule_at: '0 3 * * *'
+    schedule_environment: null
+    exclude_paths: "/backup\n/cache\n/images\n/logs\n/tmp"
+    exclude_files: ".DS_Store\n.git\n.svn\n.hg\n.idea\n.vscode\nnode_modules"

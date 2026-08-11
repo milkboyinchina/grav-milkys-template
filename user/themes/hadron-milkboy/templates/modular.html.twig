@@ -1,0 +1,67 @@
+{% extends 'partials/base.html.twig' %}
+
+{% set show_onpage_menu = header.onpage_menu == true or header.onpage_menu is null %}
+{% macro pageLinkName(text) %}{{ text|lower|replace({' ':'_'}) }}{% endmacro %}
+
+{% import _self as macro %}
+
+{% block javascripts %}
+	{% if show_onpage_menu %}
+		{% do assets.add('theme://js/singlepagenav.min.js') %}
+	{% endif %}
+	{{ parent() }}
+{% endblock %}
+
+{% block bottom %}
+	{{ parent() }}
+	{% if show_onpage_menu %}
+		<script>
+			// singlePageNav initialization & configuration
+			$('ul.navigation').singlePageNav({
+				offset: $('#header').outerHeight(),
+				filter: ':not(.external)',
+				updateHash: true,
+				currentClass: 'active'
+			});
+		</script>
+	{% endif %}
+{% endblock %}
+
+{% block header_navigation %}
+	{% include 'partials/navigation.html.twig' %}
+{% endblock %}
+
+{% block hero %}
+	{% for module in page.collection() if module.template == 'modular/hero' %}
+		<div id="{{ macro.pageLinkName(module.menu) }}"></div>
+		{{ module.content|raw }}
+	{% endfor %}
+{% endblock %}
+
+{% block body %}
+	{% set adsense_id = getenv('GOOGLE_ADSENSE_ID') ?: 'ca-pub-6770897791730584' %}
+	{% set slot_multiplex = getenv('GOOGLE_ADSENSE_SLOT_MULTIPLEX') ?: '2602758410' %}
+
+	{% for module in page.collection() if module.template != 'modular/hero' %}
+		<div id="{{ macro.pageLinkName(module.menu) }}"></div>
+		{{ module.content|raw }}
+
+		{# Insert Google AdSense Multiplex / Auto-relaxed Ad Unit after modular sections #}
+		{% if (module.slug == '04._projects' or module.slug == '_projects' or module.folder == '04._projects' or module.menu == 'Featured Projects' or loop.index == 2) and adsense_id %}
+			<section class="section adsense-multiplex-section">
+				<div class="container grid-lg">
+					<div class="adsense-multiplex-card my-4" style="min-height: 250px; text-align: center;">
+						<ins class="adsbygoogle"
+						     style="display:block"
+						     data-ad-format="autorelaxed"
+						     data-ad-client="{{ adsense_id }}"
+						     data-ad-slot="{{ slot_multiplex }}"></ins>
+						<script>
+						     (adsbygoogle = window.adsbygoogle || []).push({});
+						</script>
+					</div>
+				</div>
+			</section>
+		{% endif %}
+	{% endfor %}
+{% endblock %}
